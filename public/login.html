@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="formulario">
+        <h1>Iniciar Sesión</h1>
+        <form id="formLogin">
+            <div class="correo">
+                <input type="email" id="email" placeholder="Correo" required>
+            </div>
+
+            <div class="contrasena">
+                <input type="password" id="password" placeholder="Contraseña" required>
+            </div>
+
+            <p id="mensaje" style="text-align: center; margin: 10px 0; min-height: 20px;"></p>
+
+            <input id="btnRegistrar" type="submit" value="Ingresar">
+
+            <p style="text-align: center; margin-top: 20px; padding-bottom: 20px;">
+                ¿No tienes cuenta? <a href="index.html" style="color: blueviolet;">Regístrate</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

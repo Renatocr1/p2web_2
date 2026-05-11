@@ -1,0 +1,19 @@
+{
+  "name": "p2web",
+  "version": "1.0.0",
+  "description": "Sistema P2 Web con servidor Node.js + MySQL (XAMPP)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "express": "^4.22.1",
+    "mysql2": "^3.22.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

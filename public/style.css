@@ -1,0 +1,54 @@
+body{
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.2)
+}
+
+.formulario{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    background: white;
+    border-radius: 25px;
+}
+
+.formulario h1{
+    text-align: center;
+    padding: 0 0 20px 0;
+    border-bottom: 1px solid silver;
+}
+
+.formulario form{
+    padding: 0 40px;
+    box-sizing: border-box;
+    text-align: center;
+    
+}
+
+form input{
+    margin-top: 14px;
+    margin-bottom: 14px;
+    font-size: 18px;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+#btnRegistrar{
+    width: 100%;
+    height: 50px;
+    border: 1px solid;
+    background: blueviolet;
+    border-radius: 25px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    outline: none;
+}
+
+#btnRegistrar:hover{
+    border-color: black;
+    transition: .5s
+}

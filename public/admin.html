@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administracion</title>
+    <link rel="stylesheet" href="styleadmin.css">
+    <style>
+        .barra-superior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            color: white;
+        }
+        .usuario-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+        }
+        .btn-salir {
+            background: white;
+            color: blueviolet;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-salir:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="barra-superior">
+        <h1 style="margin: 0;">Bienvenido <span id="nombreUsuario">Administrador</span></h1>
+        <div class="usuario-info">
+            <span id="emailUsuario"></span>
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <div id="listaReparaciones">
+        <p style="text-align: center; color: white;">Cargando reparaciones...</p>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
