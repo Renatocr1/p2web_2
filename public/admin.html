@@ -31,6 +31,146 @@
         .btn-salir:hover {
             background: #f0f0f0;
         }
+
+        /* ===== Formulario agregar ===== */
+        .contenedor-form {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .contenedor-form h2 {
+            margin-top: 0;
+            color: blueviolet;
+        }
+        .contenedor-form .fila {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .contenedor-form .fila > div {
+            flex: 1;
+        }
+        .contenedor-form label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+        .contenedor-form input,
+        .contenedor-form select,
+        .contenedor-form textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .contenedor-form textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .btn-agregar {
+            background: blueviolet;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .btn-agregar:hover {
+            background: #7a1fc7;
+        }
+        .mensaje-feedback {
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            display: none;
+        }
+        .mensaje-feedback.exito {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .mensaje-feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        /* ===== Modal de edición ===== */
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-fondo.activo {
+            display: flex;
+        }
+        .modal-contenido {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .modal-contenido h2 {
+            margin-top: 0;
+            color: blueviolet;
+        }
+        .botones-modal {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-cancelar {
+            flex: 1;
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .btn-cancelar:hover {
+            background: #5a6268;
+        }
+        .btn-guardar {
+            flex: 1;
+            background: blueviolet;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .btn-guardar:hover {
+            background: #7a1fc7;
+        }
     </style>
 </head>
 <body>
@@ -42,8 +182,97 @@
         </div>
     </div>
 
+    <!-- Formulario para AGREGAR reparación -->
+    <div class="contenedor-form">
+        <h2>Agregar nueva reparación</h2>
+        <form id="formReparacion">
+            <div class="fila">
+                <div>
+                    <label for="servicio">Servicio</label>
+                    <input type="text" id="servicio" placeholder="Ej: Cambio de pantalla" required>
+                </div>
+                <div>
+                    <label for="dispositivo">Dispositivo</label>
+                    <input type="text" id="dispositivo" placeholder="Ej: iPhone 12" required>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div>
+                    <label for="precio">Precio</label>
+                    <input type="number" id="precio" placeholder="Ej: 80000" min="0" required>
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado">
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Listo">Listo</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label for="descripcion">Descripción (opcional)</label>
+                <textarea id="descripcion" placeholder="Detalles adicionales..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-agregar">Agregar Reparación</button>
+            <div id="mensajeForm" class="mensaje-feedback"></div>
+        </form>
+    </div>
+
+    <!-- Lista de reparaciones -->
     <div id="listaReparaciones">
         <p style="text-align: center; color: white;">Cargando reparaciones...</p>
+    </div>
+
+    <!-- ===== MODAL DE EDICIÓN ===== -->
+    <div id="modalEditar" class="modal-fondo">
+        <div class="modal-contenido">
+            <h2>Editar Reparación</h2>
+            <form id="formEditar">
+                <input type="hidden" id="editId">
+
+                <div class="fila" style="display: flex; gap: 12px; margin-bottom: 12px;">
+                    <div style="flex: 1;">
+                        <label for="editServicio">Servicio</label>
+                        <input type="text" id="editServicio" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="editDispositivo">Dispositivo</label>
+                        <input type="text" id="editDispositivo" required>
+                    </div>
+                </div>
+
+                <div class="fila" style="display: flex; gap: 12px; margin-bottom: 12px;">
+                    <div style="flex: 1;">
+                        <label for="editPrecio">Precio</label>
+                        <input type="number" id="editPrecio" min="0" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="editEstado">Estado</label>
+                        <select id="editEstado">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Listo">Listo</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="editDescripcion">Descripción</label>
+                    <textarea id="editDescripcion"></textarea>
+                </div>
+
+                <div class="botones-modal">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-guardar">Guardar Cambios</button>
+                </div>
+
+                <div id="mensajeEditar" class="mensaje-feedback"></div>
+            </form>
+        </div>
     </div>
 
     <script src="admin.js"></script>
