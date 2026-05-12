@@ -10,6 +10,7 @@ const path = require('path');
 const { probarConexion } = require('./db/conexion');
 const usuarioRoutes = require('./routes/usuarioRoutes');
 const reparacionRoutes = require('./routes/reparacionRoutes');
+const catalogoRoutes = require('./routes/catalogoRoutes');
 
 const app = express();
 const PUERTO = 3000;
@@ -22,6 +23,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Rutas de la API (todas bajo /api)
 app.use('/api', usuarioRoutes);
 app.use('/api', reparacionRoutes);
+app.use('/api/catalogo', catalogoRoutes);
 
 // Iniciar servidor
 async function iniciar() {

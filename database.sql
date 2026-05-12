@@ -51,3 +51,22 @@ INSERT INTO reparaciones (servicio, dispositivo, precio, estado) VALUES
 ('Reparacion Pantalla', 'Celular', 50000, 'Listo'),
 ('Reparacion Pantalla', 'Celular', 50000, 'Pendiente'),
 ('Reparacion Pantalla', 'Celular', 50000, 'Cancelado');
+
+-- ============================================
+-- Tabla: productos (catálogo)
+-- ============================================
+CREATE TABLE IF NOT EXISTS productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(150) NOT NULL,
+    precio INT NOT NULL,
+    categoria VARCHAR(100),
+    stock INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+-- Datos de ejemplo para probar /api/catalogo/stats
+INSERT INTO productos (nombre, precio, categoria, stock) VALUES
+('Mouse Logitech',       12990, 'Accesorios', 50),
+('Teclado Mecanico',     45990, 'Accesorios', 20),
+('Monitor 24 pulgadas', 159990, 'Monitores',  10),
+('Notebook Lenovo',     699990, 'Computadores', 5),
+('Audifonos Bluetooth',  29990, 'Audio',      30);
